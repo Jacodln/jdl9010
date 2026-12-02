@@ -698,7 +698,7 @@
         if (/iPad|iPhone|iPod/.test(navigator.userAgent)) { location.href = url; return; }
         var a = document.createElement('a'); a.href = url; a.download = 'deep-listening.ics'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
       });
-      if (/Android/i.test(navigator.userAgent)) { $('#bRemAnd').hidden = false; }
+      if (/Android/i.test(navigator.userAgent)) { $('#bRemAnd').hidden = false; $('#bRemGo').hidden = true; }
       $('#bRemAnd').addEventListener('click', function () {
         var st = mins(S.start || '06:00'), en = mins(S.end || '06:10'), now = new Date(), d = new Date();
         d.setHours(0, st, 0, 0); if (d.getTime() <= now.getTime()) { d.setDate(d.getDate() + 1); }
