@@ -1,0 +1,31 @@
+{
+  "name": "Deep Listening Training",
+  "short_name": "Deep Listening",
+  "description": "ฝึกฟังให้ลึก ทดลองฟรี 7 วัน",
+  "lang": "th",
+  "start_url": "/trial.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#EAF6F1",
+  "theme_color": "#EAF6F1",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
