@@ -197,6 +197,7 @@
           <input id="remLead" type="number" inputmode="numeric" min="1" max="1440" placeholder="นาที">
           <p class="muted" data-i18n="remNote">จะเตือนอีกครั้งก่อนนั่ง 3 นาที</p>
           <button id="bRemGo" class="btn" type="button" data-i18n="remGo">เพิ่มลงปฏิทินมือถือ</button>
+          <button id="bRemAnd" class="btn secondary" type="button" data-i18n="remAnd" hidden>เปิดในแอปปฏิทิน (Android)</button>
           <p class="muted" data-i18n="remHelp">มือถือจะเปิดปฏิทินให้ กดบันทึกในนั้นอีกครั้ง</p>
         </div>
         <button id="bTodayRedo" class="btn secondary" type="button" data-i18n="redoOpen"></button>
@@ -288,7 +289,7 @@
       btnWelcome: 'มาเริ่มต้นกันเลย',
       qName: 'เกมของคุณชื่ออะไร', qTime: 'ทำตอนกี่โมงถึงกี่โมง', fStart: 'เริ่ม', fEnd: 'จบ',
       btnBegin: 'เริ่มทดลอง', btnStartTimer: 'เริ่มจับเวลา', btnStop: 'หยุดก่อน',
-      btnEdit: 'เปลี่ยนเกมหรือเวลา', btnSave: 'บันทึก', remOpen: 'ตั้งเตือนในมือถือ', remLead: 'เตือนครั้งแรกก่อนนั่ง', remNote: 'จะเตือนอีกครั้งก่อนนั่ง 3 นาที', remGo: 'เพิ่มลงปฏิทินมือถือ', remHelp: 'มือถือจะเปิดปฏิทินให้ กดบันทึกในนั้นอีกครั้ง', btnBack: 'กลับ',
+      btnEdit: 'เปลี่ยนเกมหรือเวลา', btnSave: 'บันทึก', remOpen: 'ตั้งเตือนในมือถือ', remLead: 'เตือนครั้งแรกก่อนนั่ง', remNote: 'จะเตือนอีกครั้งก่อนนั่ง 3 นาที', remGo: 'เพิ่มลงปฏิทินมือถือ', remAnd: 'เปิดในแอปปฏิทิน (Android)', remHelp: 'มือถือจะเปิดปฏิทินให้ กดบันทึกในนั้นอีกครั้ง', btnBack: 'กลับ',
       dayOf: 'วันที่ {n} จาก 7', timeLine: 'เริ่ม {s} จบ {e}', startedAt: 'เริ่มเมื่อ {s}',
       stats: 'ฝึกแล้ว {a} วัน · ตรงเวลา {b} วัน',
       onTimeYes: 'ตรงเวลา', onTimeNo: 'ไม่ตรงเวลาที่ตั้งไว้',
@@ -311,7 +312,7 @@
       btnWelcome: 'Let us begin',
       qName: 'What is your game called?', qTime: 'What time do you do it, from when to when?', fStart: 'Start', fEnd: 'End',
       btnBegin: 'Start the trial', btnStartTimer: 'Start the timer', btnStop: 'Stop for now',
-      btnEdit: 'Change game or time', btnSave: 'Save', remOpen: 'Set a reminder on your phone', remLead: 'First reminder before the sit', remNote: 'Another reminder comes 3 minutes before the sit', remGo: 'Add to phone calendar', remHelp: 'Your phone opens its calendar. Tap save there once more.', btnBack: 'Back',
+      btnEdit: 'Change game or time', btnSave: 'Save', remOpen: 'Set a reminder on your phone', remLead: 'First reminder before the sit', remNote: 'Another reminder comes 3 minutes before the sit', remGo: 'Add to phone calendar', remAnd: 'Open in calendar app (Android)', remHelp: 'Your phone opens its calendar. Tap save there once more.', btnBack: 'Back',
       dayOf: 'Day {n} of 7', timeLine: 'Start {s} End {e}', startedAt: 'Started at {s}',
       stats: 'Days practiced: {a} · on time: {b}',
       onTimeYes: 'on time', onTimeNo: 'not at the time you set',
@@ -696,6 +697,17 @@
         var url = URL.createObjectURL(new Blob([L.join('\r\n')], { type: 'text/calendar;charset=utf-8' }));
         if (/iPad|iPhone|iPod/.test(navigator.userAgent)) { location.href = url; return; }
         var a = document.createElement('a'); a.href = url; a.download = 'deep-listening.ics'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      });
+      if (/Android/i.test(navigator.userAgent)) { $('#bRemAnd').hidden = false; }
+      $('#bRemAnd').addEventListener('click', function () {
+        var st = mins(S.start || '06:00'), en = mins(S.end || '06:10'), now = new Date(), d = new Date();
+        d.setHours(0, st, 0, 0); if (d.getTime() <= now.getTime()) { d.setDate(d.getDate() + 1); }
+        var e = new Date(d.getTime()); e.setHours(0, en, 0, 0); if (e.getTime() <= d.getTime()) { e = new Date(d.getTime() + 10 * 60000); }
+        var name = String(shownName()).replace(/[\r\n]/g, ' ');
+        var u = 'intent:#Intent;action=android.intent.action.INSERT;type=vnd.android.cursor.dir/event;'
+          + 'S.title=' + encodeURIComponent(name) + ';l.beginTime=' + d.getTime() + ';l.endTime=' + e.getTime() + ';'
+          + 'S.rrule=' + encodeURIComponent('FREQ=DAILY;COUNT=90') + ';B.hasAlarm=true;end';
+        location.href = u;
       });
       $('#bEdit').addEventListener('click', function () {
         $('#gName').value = shownName(); $('#gStart').value = S.start; $('#gEnd').value = S.end; show('setup');
