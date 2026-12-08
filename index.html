@@ -65,6 +65,9 @@ h2{margin:0;font-size:30px;color:#8EE0CC}
 .sf>summary~*{margin-top:20px}
 .sec{padding-top:16px;padding-bottom:8px;gap:0}
 .sec.faq{padding-top:0;padding-bottom:32px}
+.sf>summary h2{flex:1}
+.spk{flex:none;width:44px;height:44px;margin:0 8px;padding:0;border-radius:50%;border:2px solid #F5D98B;background:transparent;color:#F5D98B;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.spk.on{background:#F5D98B;color:#0B2A22}
 </style>
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/png" href="/icons/icon-192.png">
@@ -107,7 +110,7 @@ h2{margin:0;font-size:30px;color:#8EE0CC}
 </div>
 </div>
 <div class="sec">
-<details class="sf"><summary><h2>สิ่งที่ผู้ฝึกทำ</h2></summary>
+<details class="sf"><summary><h2>สิ่งที่ผู้ฝึกทำ</h2><button type="button" class="spk" aria-label="ฟังเสียง"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></summary>
 <div class="grid">
 <div class="box"><b>นั่งหลับตา 10 นาที</b><span>ผู้ฝึกได้เห็นว่าร่างกายมีอาการของมัน หูได้ยิน กายสัมผัส ความคิดทำหน้าที่คิด ความรู้สึกทำหน้าที่รู้สึก ความอยากไม่อยากก็ทำหน้าที่ของมัน</span></div>
 <div class="box"><b>เกมเป็นคำพูด</b><span>เกมที่สนุก ผู้ฝึกพูดเองว่าจะทำอะไร เมื่อพูดแล้วก็ลงมือทำ ได้เคารพคำพูดของตัวเอง</span></div>
@@ -116,7 +119,7 @@ h2{margin:0;font-size:30px;color:#8EE0CC}
 </div>
 </div>
 <div class="sec">
-<details class="sf"><summary><h2>สิ่งที่เกิดกับผู้ฝึก</h2></summary>
+<details class="sf"><summary><h2>สิ่งที่เกิดกับผู้ฝึก</h2><button type="button" class="spk" aria-label="ฟังเสียง"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></summary>
 <div class="folds">
 <details class="fold"><summary>ความมั่นใจ</summary><p>ผู้ฝึกที่เคยไม่มั่นใจ ไม่กล้าพูด กล้าพูดและกล้าแสดงออก</p></details>
 <details class="fold"><summary>กล้าปฏิเสธ</summary><p>ผู้ฝึกที่เคยเก็บกด ไม่กล้าปฏิเสธ กล้าปฏิเสธ</p></details>
@@ -127,7 +130,7 @@ h2{margin:0;font-size:30px;color:#8EE0CC}
 </details>
 </div>
 <div class="sec faq">
-<details class="sf"><summary><h2>คำถามที่พบบ่อย</h2></summary>
+<details class="sf"><summary><h2>คำถามที่พบบ่อย</h2><button type="button" class="spk" aria-label="ฟังเสียง"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></summary>
 <div class="q"><b>ทดลองใช้ฟรีอย่างไร</b><span>นั่งหลับตาวันละ 10 นาที กดปุ่ม "ทดลอง 7 วัน ฟรี" เพื่อเริ่ม</span></div>
 <div class="q"><b>ข้อมูลของผู้ฝึกเก็บอย่างไร</b><span>ข้อมูลการฝึกเก็บในเครื่องของผู้ฝึกเอง</span></div>
 <div class="q"><b>ทดลองครบ 7 วันแล้วทำอะไรต่อ</b><span>ครบ 7 วันแล้ว ถ้าอยากไปต่อในโปรแกรม 90 วัน ค่าเรียน 10,000 บาท ติดต่อมาที่ <a href="mailto:ttnyy1001@gmail.com">ttnyy1001@gmail.com</a></span></div>
@@ -158,6 +161,27 @@ function googleTranslateElementInit(){try{new google.translate.TranslateElement(
   var sc=document.createElement('script');
   sc.src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit&hl='+encodeURIComponent(hl);
   sc.async=true;document.head.appendChild(sc);
+})();
+</script>
+<script>
+(function(){
+  if(!('speechSynthesis' in window)) { document.querySelectorAll('.spk').forEach(function(b){b.hidden=true;}); return; }
+  var cur=null;
+  function lang(){var m=document.cookie.match(/(?:^|;\s*)googtrans=([^;]*)/),g='';if(m){var p=decodeURIComponent(m[1]).split('/');g=p[p.length-1]||'';}return (g&&g!=='th')?g:'th-TH';}
+  function pick(l){var v=speechSynthesis.getVoices(),k=l.split('-')[0].toLowerCase();for(var i=0;i<v.length;i++){if(v[i].lang&&v[i].lang.toLowerCase().indexOf(k)===0)return v[i];}return null;}
+  function text(sec){var out=[];sec.querySelectorAll('b,span,.fold>summary,.fold>p').forEach(function(e){var t=(e.textContent||'').replace(/\s+/g,' ').trim();if(t)out.push(t);});return out.join('. ');}
+  function stop(){speechSynthesis.cancel();if(cur){cur.classList.remove('on');cur=null;}}
+  document.querySelectorAll('.spk').forEach(function(b){
+    b.addEventListener('click',function(ev){
+      ev.preventDefault();ev.stopPropagation();
+      var was=(cur===b);stop();if(was)return;
+      var sec=b.closest('.sf');var t=text(sec);if(!t)return;
+      var l=lang(),u=new SpeechSynthesisUtterance(t);u.lang=l;var v=pick(l);if(v)u.voice=v;
+      u.onend=u.onerror=function(){if(cur===b){b.classList.remove('on');cur=null;}};
+      cur=b;b.classList.add('on');speechSynthesis.speak(u);
+    });
+  });
+  window.addEventListener('pagehide',stop);
 })();
 </script>
 </body>
