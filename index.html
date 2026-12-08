@@ -50,6 +50,13 @@ h2{margin:0;font-size:30px;color:#8EE0CC}
 .foot{width:100%;max-width:1100px;padding:0 clamp(20px,5vw,48px) 48px;display:flex;flex-wrap:wrap;gap:8px 24px}
 .foot a{min-height:44px;display:inline-flex;align-items:center;font-size:15px}
 @media(max-width:700px){.grid{grid-template-columns:1fr}.heroRow{gap:36px}}
+.folds{display:flex;flex-direction:column;gap:12px}
+.fold{padding:4px 24px;border-radius:16px;background:#143229;border:1px solid #2c5a4b}
+.fold summary{list-style:none;cursor:pointer;min-height:56px;display:flex;align-items:center;justify-content:space-between;font-size:20px;font-weight:700;color:#8EE0CC}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary::after{content:" \25BE";color:#F5D98B}
+.fold[open] summary::after{content:" \25B4"}
+.fold p{margin:0 0 16px;color:#a9c5bd;line-height:1.7}
 </style>
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/png" href="/icons/icon-192.png">
@@ -102,12 +109,12 @@ h2{margin:0;font-size:30px;color:#8EE0CC}
 </div>
 <div class="sec">
 <h2>สิ่งที่เกิดกับผู้ฝึก</h2>
-<div class="grid">
-<div class="box"><b>ความมั่นใจ</b><span>ผู้ฝึกที่เคยไม่มั่นใจ ไม่กล้าพูด กล้าพูดและกล้าแสดงออก</span></div>
-<div class="box"><b>กล้าปฏิเสธ</b><span>ผู้ฝึกที่เคยเก็บกด ไม่กล้าปฏิเสธ กล้าปฏิเสธ</span></div>
-<div class="box"><b>การสื่อสาร</b><span>ผู้ฝึกที่เคยพูดติดขัดหรือจับประเด็นไม่ได้ พูดได้อย่างเป็นระบบระเบียบ</span></div>
-<div class="box"><b>กล้าทำสิ่งใหม่ๆ</b><span>ผู้ฝึกที่ไม่เคยทำอะไรใหม่ๆ กล้าทำสิ่งใหม่ๆ</span></div>
-<div class="box"><b>ความสุขในใจ</b><span>ผู้ฝึกมีความสุขในใจ</span></div>
+<div class="folds">
+<details class="fold"><summary>ความมั่นใจ</summary><p>ผู้ฝึกที่เคยไม่มั่นใจ ไม่กล้าพูด กล้าพูดและกล้าแสดงออก</p></details>
+<details class="fold"><summary>กล้าปฏิเสธ</summary><p>ผู้ฝึกที่เคยเก็บกด ไม่กล้าปฏิเสธ กล้าปฏิเสธ</p></details>
+<details class="fold"><summary>การสื่อสาร</summary><p>ผู้ฝึกที่เคยพูดติดขัดหรือจับประเด็นไม่ได้ พูดได้อย่างเป็นระบบระเบียบ</p></details>
+<details class="fold"><summary>กล้าทำสิ่งใหม่ๆ</summary><p>ผู้ฝึกที่ไม่เคยทำอะไรใหม่ๆ กล้าทำสิ่งใหม่ๆ</p></details>
+<details class="fold"><summary>ความสุขในใจ</summary><p>ผู้ฝึกมีความสุขในใจ</p></details>
 </div>
 </div>
 <div class="sec faq">
