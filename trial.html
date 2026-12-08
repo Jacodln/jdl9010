@@ -613,6 +613,8 @@
           $('#rEnd').value = pad(Math.floor(m / 60)) + ':' + pad(m % 60);
         });
       });
+      function syncEnd(sId, eId) { var s = $(sId), e = $(eId); function go() { if (!s.value) { return; } var m = (mins(s.value) + 10) % 1440; e.value = pad(Math.floor(m / 60)) + ':' + pad(m % 60); } s.addEventListener('input', go); s.addEventListener('change', go); }
+      syncEnd('#gStart', '#gEnd'); syncEnd('#rStart', '#rEnd');
       $('#bTodayRedo').addEventListener('click', function () { openRedo(); });
       $('#bRedo').addEventListener('click', openRedo);
       $('#bRedoBack').addEventListener('click', function () { show(S.startDate ? 'today' : 'welcome'); });
