@@ -57,6 +57,14 @@ h2{margin:0;font-size:30px;color:#8EE0CC}
 .fold summary::after{content:" \25BE";color:#F5D98B}
 .fold[open] summary::after{content:" \25B4"}
 .fold p{margin:0 0 16px;color:#a9c5bd;line-height:1.7}
+.sf>summary{list-style:none;cursor:pointer;min-height:56px;display:flex;align-items:center;justify-content:space-between}
+.sf>summary::-webkit-details-marker{display:none}
+.sf>summary h2{margin:0}
+.sf>summary::after{content:" \25BE";color:#F5D98B;font-size:26px}
+.sf[open]>summary::after{content:" \25B4"}
+.sf>summary~*{margin-top:20px}
+.sec{padding-top:16px;padding-bottom:8px;gap:0}
+.sec.faq{padding-top:0;padding-bottom:32px}
 </style>
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/png" href="/icons/icon-192.png">
@@ -99,7 +107,7 @@ h2{margin:0;font-size:30px;color:#8EE0CC}
 </div>
 </div>
 <div class="sec">
-<h2>สิ่งที่ผู้ฝึกทำ</h2>
+<details class="sf"><summary><h2>สิ่งที่ผู้ฝึกทำ</h2></summary>
 <div class="grid">
 <div class="box"><b>นั่งหลับตา 10 นาที</b><span>ผู้ฝึกได้เห็นว่าร่างกายมีอาการของมัน หูได้ยิน กายสัมผัส ความคิดทำหน้าที่คิด ความรู้สึกทำหน้าที่รู้สึก ความอยากไม่อยากก็ทำหน้าที่ของมัน</span></div>
 <div class="box"><b>เกมเป็นคำพูด</b><span>เกมที่สนุก ผู้ฝึกพูดเองว่าจะทำอะไร เมื่อพูดแล้วก็ลงมือทำ ได้เคารพคำพูดของตัวเอง</span></div>
@@ -108,7 +116,7 @@ h2{margin:0;font-size:30px;color:#8EE0CC}
 </div>
 </div>
 <div class="sec">
-<h2>สิ่งที่เกิดกับผู้ฝึก</h2>
+<details class="sf"><summary><h2>สิ่งที่เกิดกับผู้ฝึก</h2></summary>
 <div class="folds">
 <details class="fold"><summary>ความมั่นใจ</summary><p>ผู้ฝึกที่เคยไม่มั่นใจ ไม่กล้าพูด กล้าพูดและกล้าแสดงออก</p></details>
 <details class="fold"><summary>กล้าปฏิเสธ</summary><p>ผู้ฝึกที่เคยเก็บกด ไม่กล้าปฏิเสธ กล้าปฏิเสธ</p></details>
@@ -116,12 +124,14 @@ h2{margin:0;font-size:30px;color:#8EE0CC}
 <details class="fold"><summary>กล้าทำสิ่งใหม่ๆ</summary><p>ผู้ฝึกที่ไม่เคยทำอะไรใหม่ๆ กล้าทำสิ่งใหม่ๆ</p></details>
 <details class="fold"><summary>ความสุขในใจ</summary><p>ผู้ฝึกมีความสุขในใจ</p></details>
 </div>
+</details>
 </div>
 <div class="sec faq">
-<h2>คำถามที่พบบ่อย</h2>
+<details class="sf"><summary><h2>คำถามที่พบบ่อย</h2></summary>
 <div class="q"><b>ทดลองใช้ฟรีอย่างไร</b><span>นั่งหลับตาวันละ 10 นาที กดปุ่ม "ทดลอง 7 วัน ฟรี" เพื่อเริ่ม</span></div>
 <div class="q"><b>ข้อมูลของผู้ฝึกเก็บอย่างไร</b><span>ข้อมูลการฝึกเก็บในเครื่องของผู้ฝึกเอง</span></div>
 <div class="q"><b>ทดลองครบ 7 วันแล้วทำอะไรต่อ</b><span>ครบ 7 วันแล้ว ถ้าอยากไปต่อในโปรแกรม 90 วัน ค่าเรียน 10,000 บาท ติดต่อมาที่ <a href="mailto:ttnyy1001@gmail.com">ttnyy1001@gmail.com</a></span></div>
+</details>
 </div>
 <div class="foot">
 <a href="intro.html">เกี่ยวกับโปรแกรม</a>
@@ -130,6 +140,7 @@ h2{margin:0;font-size:30px;color:#8EE0CC}
 <a href="invite.html">หน้าเชิญ</a>
 <a href="privacy.html">นโยบายความเป็นส่วนตัว</a>
 </div>
+</details>
 </div>
 <script>
 function googleTranslateElementInit(){try{new google.translate.TranslateElement({pageLanguage:'th',autoDisplay:false},'gtEl');}catch(e){}}
