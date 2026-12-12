@@ -21,20 +21,49 @@ jobs:
       - name: Copy web files
         run: |
           mkdir -p build/www
-          rsync -a --exclude .git --exclude .github --exclude build --exclude CNAME ./ build/www/
+          rsync -a --exclude .git --exclude .github --exclude build --exclude /app --exclude CNAME ./ build/www/
+          cp app/native-shim.js build/www/native-shim.js
+          for f in build/www/*.html; do
+            sed -i '0,/<\/head>/s|</head>|<script src="native-shim.js"></script></head>|' "$f"
+          done
+          echo "Pages without the app script (expected: none):"
+          grep -L 'native-shim.js' build/www/*.html || true
 
       - name: Create Capacitor Android project
         working-directory: build
         run: |
           npm init -y
-          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
+          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/local-notifications@7 @capacitor-community/text-to-speech@6
           echo '{"appId":"com.jdl9010.deeplistening","appName":"Deep Listening","webDir":"www"}' > capacitor.config.json
           npx cap add android
           npx cap sync android
 
+      - name: Permissions, speech access and app icon
+        working-directory: build
+        run: |
+          M=android/app/src/main/AndroidManifest.xml
+          sed -i 's|</manifest>|    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />\n    <queries><intent><action android:name="android.intent.action.TTS_SERVICE" /></intent></queries>\n</manifest>|' "$M"
+          which convert || sudo apt-get install -y imagemagick
+          R=android/app/src/main/res
+          rm -rf "$R/mipmap-anydpi-v26"
+          for pair in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
+            d=${pair%%:*}; s=${pair##*:}
+            mkdir -p "$R/mipmap-$d"
+            for n in ic_launcher ic_launcher_round ic_launcher_foreground; do
+              convert "$GITHUB_WORKSPACE/icons/icon-192.png" -resize ${s}x${s} "$R/mipmap-$d/$n.png"
+            done
+          done
+          tail -8 "$M"
+
       - name: Build debug APK
         working-directory: build/android
-        run: ./gradlew assembleDebug
+        run: |
+          ok=0
+          for i in 1 2 3; do
+            if ./gradlew assembleDebug; then ok=1; break; fi
+            sleep 30
+          done
+          test "$ok" = 1
 
       - uses: actions/upload-artifact@v4
         with:
