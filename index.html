@@ -163,6 +163,7 @@ function googleTranslateElementInit(){try{new google.translate.TranslateElement(
   sc.async=true;document.head.appendChild(sc);
 })();
 </script>
+<script src="audio-clips.js"></script>
 <script>
 (function(){
   if(!('speechSynthesis' in window)) { document.querySelectorAll('.spk').forEach(function(b){b.hidden=true;}); return; }
@@ -170,12 +171,15 @@ function googleTranslateElementInit(){try{new google.translate.TranslateElement(
   function lang(){var m=document.cookie.match(/(?:^|;\s*)googtrans=([^;]*)/),g='';if(m){var p=decodeURIComponent(m[1]).split('/');g=p[p.length-1]||'';}return (g&&g!=='th')?g:'th-TH';}
   function pick(l){var v=speechSynthesis.getVoices(),k=l.split('-')[0].toLowerCase();for(var i=0;i<v.length;i++){if(v[i].lang&&v[i].lang.toLowerCase().indexOf(k)===0)return v[i];}return null;}
   function text(sec){var out=[];sec.querySelectorAll('b,span,.fold>summary,.fold>p').forEach(function(e){var t=(e.textContent||'').replace(/\s+/g,' ').trim();if(t)out.push(t);});return out.join('. ');}
-  function stop(){speechSynthesis.cancel();if(cur){cur.classList.remove('on');cur=null;}}
+  function stop(){if(window.DLClip){DLClip.stop();}speechSynthesis.cancel();if(cur){cur.classList.remove('on');cur=null;}}
+  function clipKey(sec){var s=sec.querySelector('summary');var x=s?(s.textContent||''):'';if(x.indexOf('เกิดกับผู้ฝึก')>-1){return 'happens';}if(x.indexOf('ผู้ฝึกทำ')>-1){return 'did';}return '';}
+  function dev(b,t){var l=lang(),u=new SpeechSynthesisUtterance(t);u.lang=l;var v=pick(l);if(v)u.voice=v;u.onend=u.onerror=function(){if(cur===b){b.classList.remove('on');cur=null;}};cur=b;b.classList.add('on');speechSynthesis.speak(u);}
   document.querySelectorAll('.spk').forEach(function(b){
     b.addEventListener('click',function(ev){
       ev.preventDefault();ev.stopPropagation();
       var was=(cur===b);stop();if(was)return;
       var sec=b.closest('.sf');var t=text(sec);if(!t)return;
+      var ck=clipKey(sec);if(ck&&lang()==='th-TH'&&window.DLClip&&DLClip.has(ck)){cur=b;b.classList.add('on');var fin=function(){if(cur===b){b.classList.remove('on');cur=null;}};if(DLClip.play(ck,fin,function(){fin();dev(b,t);})){return;}fin();}
       var l=lang(),u=new SpeechSynthesisUtterance(t);u.lang=l;var v=pick(l);if(v)u.voice=v;
       u.onend=u.onerror=function(){if(cur===b){b.classList.remove('on');cur=null;}};
       cur=b;b.classList.add('on');speechSynthesis.speak(u);
