@@ -208,6 +208,7 @@
         <p class="muted" id="tdTime"></p>
         <div class="bar" aria-hidden="true"><div id="tdBar"></div></div>
         <p class="muted" id="tdStat" style="margin-top:12px"></p>
+        <p id="tdSaved" class="center" style="color:#E8C66A;font-weight:600" data-i18n="savedMsg" hidden>บันทึกแล้ว</p>
         <button id="bStart" class="btn" type="button"></button>
         <button id="bTodayRedo" class="btn secondary" type="button" data-i18n="redoOpen"></button>
         <button id="bMore" class="btn secondary" type="button" data-i18n="moreOpt" aria-expanded="false" aria-controls="moreBox">ตัวเลือกเพิ่มเติม</button>
@@ -238,6 +239,7 @@
       <section id="v-reflect" class="card" hidden>
         <p class="muted" data-i18n="rDone">ฝึกเสร็จแล้ว</p>
         <h2 data-i18n="rTitle">บันทึกของวันนี้</h2>
+        <button id="bAsk" class="btn secondary" type="button" data-i18n="askAgain">ฟังคำถามอีกครั้ง</button>
         <label for="rb" data-i18n="qBefore">ก่อนทำ คุณรู้สึกอย่างไร</label>
         <textarea id="rb" rows="3"></textarea>
         <button type="button" class="mic" data-for="rb" hidden></button>
@@ -322,7 +324,7 @@
       lBefore: 'ก่อนทำ', lDuring: 'ขณะทำ', lAfter: 'ทำเสร็จแล้ว', historyEmpty: 'ยังไม่มีบันทึก',
       defaultName: 'นั่งหลับตา 10 นาที',
       navParticipant: 'ผู้ฝึก', navCoach: 'โค้ช', navManual: 'คู่มือ', navInvite: 'หน้าเชิญ', leaveConfirm: 'ออกจากหน้านี้หรือไม่? สิ่งที่ยังไม่ได้บันทึกจะหายไป',
-      tabWelcome: 'ต้อนรับ', timeUp: 'หมดเวลาแล้ว', micStart: '🎤 พูดตอบ', micStop: '■ หยุดพูด', micDenied: 'ใช้ไมโครโฟนไม่ได้ พิมพ์ตอบแทนได้'
+      tabWelcome: 'ต้อนรับ', timeUp: 'หมดเวลาแล้ว', micStart: '🎤 พูดตอบ', micStop: '■ หยุดพูด', micDenied: 'ใช้ไมโครโฟนไม่ได้ พิมพ์ตอบแทนได้', askAgain: 'ฟังคำถามอีกครั้ง', savedMsg: 'บันทึกแล้ว'
     }, {"wh":"สวัสดี ยินดีต้อนรับสู่ Deep Listening Training","wq1":"ทำไมเราต้องฝึก Deep Listening Training","wp1":"คนส่วนใหญ่มีแต่พูด ฟังไม่ได้ หรือทนฟังไม่ได้ จึงอยากพูด อยากบอก อยากสอนมากกว่าฟัง ที่นี่คุณจะได้ฝึกการฟัง และสิ่งแรกคือฟังตัวเองให้ได้ก่อน","wp2":"เชื้อเชิญทุกคนมาทดลองฝึก 7 วัน นั่งหลับตา 10 นาที","wq2":"แล้วการนั่งหลับตา 10 นาที เราทำไปเพื่ออะไร","wp3":"เกมเป็นคำพูด","wp4":"ในโปรเซสนี้จะไม่มีการสอน จะเน้นการฝึก","wp5":"ใน 10 นาที คุณจะได้มีประสบการณ์การสำรวจตัวเอง มีโอกาสได้รู้จักความรู้สึก ความคิด ความอยากไม่อยาก รู้จักว่าคุณกำลังคิดวนไปมา และรู้จักการเบื่อ การไม่อยากทำ","wp6":"เมื่อคุณได้ฝึก 10 นาที คุณจะได้มีประสบการณ์ของความรู้สึกดีกับตัวเอง 10 นาทีนี้จะให้ประสบการณ์นั้น","wp7":"สรุป โดยกระบวนการนี้ คุณจะได้มีประสบการณ์ด้วยตัวคุณเอง โดยไม่ต้องมีใครมาบอก มาสอน มาแนะนำคุณ คุณเท่านั้นที่จะต้องเห็นด้วยตัวคุณเอง","wp8":"ทั้งหมดที่กล่าวมาคือการฟังตัวเองก่อน เมื่อคุณฟังตัวเองได้ หลังจากนั้นคุณก็จะฟังคนอื่นได้ นี่คือคำว่า Deep Listening Training"}));
     DL.addStrings('en', Object.assign({
       appName: 'Deep Listening Training',
@@ -345,11 +347,11 @@
       lBefore: 'Before', lDuring: 'During', lAfter: 'After', historyEmpty: 'No notes yet',
       defaultName: 'Sit with eyes closed for 10 minutes',
       navParticipant: 'Participant', navCoach: 'Coach', navManual: 'Manual', navInvite: 'Invitation', leaveConfirm: 'Leave this page? Anything not yet saved will be lost.',
-      tabWelcome: 'Welcome', timeUp: 'Time is up', micStart: '🎤 Speak', micStop: '■ Stop', micDenied: 'Cannot use the microphone. You can type instead'
+      tabWelcome: 'Welcome', timeUp: 'Time is up', micStart: '🎤 Speak', micStop: '■ Stop', micDenied: 'Cannot use the microphone. You can type instead', askAgain: 'Hear the questions again', savedMsg: 'Saved'
     }, {"wh":"Hello, welcome to Deep Listening Training","wq1":"Why do we need to train Deep Listening Training?","wp1":"Most people only talk. They cannot listen, or cannot bear to, so they would rather talk, tell and teach than listen. Here you will train listening, and the first thing is to listen to yourself first.","wp2":"We invite everyone to try the training: 7 days, sitting with eyes closed for 10 minutes.","wq2":"And why do we sit with eyes closed for 10 minutes?","wp3":"To play to be your word.","wp4":"There is no teaching in this process. The focus is on practice.","wp5":"In 10 minutes you will have the experience of exploring yourself. You will get to know your feelings, your thoughts, your wanting and not wanting. You will get to know that you are thinking in circles, and get to know boredom and not wanting to do it.","wp6":"When you have practiced for 10 minutes, you will have the experience of feeling good about yourself. These 10 minutes will give you that experience.","wp7":"In summary: through this process you will have the experience yourself, without anyone telling, teaching or advising you. Only you will see it for yourself.","wp8":"All of this is listening to yourself first. When you can listen to yourself, after that you will be able to listen to others. This is what Deep Listening Training means."}));
 
     (function () {
-      var K = 'dl_trial', KS = 'dl_sound';
+      var K = 'dl_trial', KS = 'dl_sound', KR = 'dl_run';
       var $ = function (s) { return document.querySelector(s); };
       var t = function (k) { return DL.t(k); };
       var DEFAULT_NAMES = ['นั่งหลับตา 10 นาที', 'Sit with eyes closed for 10 minutes'];
@@ -359,6 +361,9 @@
       var soundOn = true;
       try { soundOn = localStorage.getItem(KS) !== '0'; } catch (e) {}
       function save() { try { localStorage.setItem(K, JSON.stringify(S)); } catch (e) {} }
+      function getRun() { try { return JSON.parse(localStorage.getItem(KR) || 'null'); } catch (e) { return null; } }
+      function setRun(r) { try { if (r) { localStorage.setItem(KR, JSON.stringify(r)); } else { localStorage.removeItem(KR); } } catch (e) {} }
+      function patchRun(o) { var r = getRun(); if (!r) { return; } for (var x in o) { r[x] = o[x]; } setRun(r); }
       function pad(n) { return String(n).padStart(2, '0'); }
       function ymd(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
       function hm(d) { return pad(d.getHours()) + ':' + pad(d.getMinutes()); }
@@ -467,10 +472,19 @@
         if (VP[b]) { return { code: b, p: VP[b] }; }
         return { code: 'en-US', p: VP.en };
       }
+      function askQuestions() {
+        if (!synth) { $('#noVoice').hidden = false; return; }
+        var gq = gtParts(['qBefore', 'qDuring', 'qAfter']);
+        if (gq) { speakParts(gq.parts, null, gq.code); return; }
+        var eq = endVoice();
+        speakParts(eq ? eq.p.slice(1) : [t('qBefore'), t('qDuring'), t('qAfter')], null, eq ? eq.code : undefined);
+      }
       function announceEnd() {
         if (!soundOn || !synth) { return; }
         setTimeout(function () {
           if (cur !== 'reflect') { return; }
+          if (document.visibilityState === 'hidden') { return; }
+          patchRun({ spoken: true });
           var gp2 = gtParts(['timeUp', 'qBefore', 'qDuring', 'qAfter']);
           if (gp2) { speakParts([gp2.parts[0]], function () { setTimeout(function () { if (cur === 'reflect') { speakParts(gp2.parts.slice(1), null, gp2.code); } }, 1000); }, gp2.code); return; }
           var ev = endVoice();
@@ -662,7 +676,7 @@
         var left = Math.max(0, tEnd - Date.now()), total = dur() * 60000, s = Math.ceil(left / 1000);
         $('#tmClock').textContent = pad(Math.floor(s / 60)) + ':' + pad(s % 60);
         $('#tmBar').style.width = ((1 - left / total) * 100) + '%';
-        if (left <= 0) { clearInterval(T); unlockScreen(); beep(); $('#rb').value = ''; $('#rd').value = ''; $('#rf').value = ''; show('reflect'); announceEnd(); }
+        if (left <= 0) { clearInterval(T); unlockScreen(); beep(); var rr = getRun() || {}; $('#rb').value = rr.b || ''; $('#rd').value = rr.d || ''; $('#rf').value = rr.f || ''; patchRun({ ended: true }); show('reflect'); announceEnd(); }
       }
       function closeMenu() { $('#menu').hidden = true; $('#menuBtn').setAttribute('aria-expanded', 'false'); }
 
@@ -742,16 +756,35 @@
         var now = new Date(), planned = new Date(); planned.setHours(0, mins(S.start), 0, 0);
         tEnd = now.getTime() + dur() * 60000; startStr = hm(now);
         onTime = Math.abs(now.getTime() - planned.getTime()) <= 5 * 60000;
+        setRun({ tEnd: tEnd, s: startStr, onTime: onTime, day: dayNo() });
         unlockAudio(); lockScreen(); show('timer'); tick(); clearInterval(T); T = setInterval(tick, 250);
       });
-      $('#bStop').addEventListener('click', function () { clearInterval(T); unlockScreen(); show('today'); });
+      $('#bStop').addEventListener('click', function () { clearInterval(T); unlockScreen(); setRun(null); show('today'); });
       $('#bSave').addEventListener('click', function () {
-        S.logs.push({ date: ymd(new Date()), day: dayNo(), s: startStr, e: hm(new Date()), onTime: onTime, b: $('#rb').value.trim(), d: $('#rd').value.trim(), f: $('#rf').value.trim() });
-        save(); show('today');
+        var rr = getRun() || {}, today = ymd(new Date());
+        var entry = { date: today, day: rr.day || dayNo(), s: startStr || rr.s || '', e: hm(new Date()), onTime: onTime, b: $('#rb').value.trim(), d: $('#rd').value.trim(), f: $('#rf').value.trim() };
+        S.logs = (S.logs || []).filter(function (l) { return l.date !== today; }); S.logs.push(entry);
+        save(); setRun(null); stopMic(); if (synth) { runId++; synth.cancel(); reading = false; }
+        show('today'); $('#tdSaved').hidden = false; setTimeout(function () { $('#tdSaved').hidden = true; }, 4000);
+      });
+      $('#bAsk').addEventListener('click', function () { if (reading) { stopSay(); } else { askQuestions(); } });
+      ['rb', 'rd', 'rf'].forEach(function (id) { $('#' + id).addEventListener('input', function () { var o = {}; o[id.slice(1)] = this.value; patchRun(o); }); });
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState !== 'visible') { return; }
+        if (cur === 'timer' && Date.now() >= tEnd) { tick(); return; }
+        var rr = getRun(); if (cur === 'reflect' && rr && !rr.spoken) { announceEnd(); }
       });
       DL.onLangChange(function () { if (reading) { stopSay(); } else { render(); } });
       window.addEventListener('pagehide', function () { if (synth) { synth.cancel(); } });
-      show('welcome');
+      (function resume() {
+        var rr = getRun();
+        if (!rr || !rr.tEnd || !S.startDate) { setRun(null); show('welcome'); return; }
+        if (Date.now() - rr.tEnd > 12 * 3600000) { setRun(null); show('welcome'); return; }
+        tEnd = rr.tEnd; startStr = rr.s || ''; onTime = !!rr.onTime;
+        if (Date.now() < tEnd) { lockScreen(); show('timer'); tick(); clearInterval(T); T = setInterval(tick, 250); return; }
+        $('#rb').value = rr.b || ''; $('#rd').value = rr.d || ''; $('#rf').value = rr.f || '';
+        show('reflect'); if (!rr.spoken) { announceEnd(); }
+      })();
     })();
   </script>
 </body>
