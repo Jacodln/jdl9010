@@ -133,6 +133,7 @@
 <meta property="og:url" content="https://jdl9010.com/trial.html">
 <meta property="og:image" content="https://jdl9010.com/icons/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
+<script src="audio-clips.js"></script>
 </head>
 <body>
   <div id="gtSpeak" hidden aria-hidden="true"><span data-s="timeUp">หมดเวลาแล้ว</span><span data-s="ready">เมื่อพร้อม กดเริ่มจับเวลา</span></div>
@@ -387,8 +388,9 @@
         var nm = vs.filter(function (v) { return !male.test(v.name); });
         return nm[0] || vs[0] || null;
       }
-      function stopSay() { runId++; if (synth) { synth.cancel(); } reading = false; render(); }
+      function stopSay() { runId++; if (window.DLClip) { DLClip.stop(); } if (synth) { synth.cancel(); } reading = false; render(); }
       function speakParts(parts, onEnd, cc) {
+        if (window.DLClip) { DLClip.stop(); }
         runId++; synth.cancel();
         var my = runId, lang = DL.getLang(), code = cc || gtCode() || (lang === 'th' ? 'th-TH' : 'en-US'), voice = pickVoice(code, code.split('-')[0]);
         reading = true;
@@ -400,10 +402,18 @@
         });
         render();
       }
+      var noClip = false;
       function speakWelcome() {
         if (!synth) { $('#noVoice').hidden = false; return; }
         if (reading) { stopSay(); return; }
-        if (cur === 'today' || cur === 'setup') { var gp = gtParts(['qName', 'qTime', 'qBefore', 'qDuring', 'qAfter', 'ready']); if (gp) { speakParts(gp.parts, null, gp.code); return; } var ev0 = endVoice(); if (ev0) { speakParts([ev0.p[1], ev0.p[2], ev0.p[3], readyVoice(ev0)], null, ev0.code); } else { speakParts([t('qName'), t('qTime'), t('qBefore'), t('qDuring'), t('qAfter'), t('qReady')]); } return; }
+        if (cur === 'today' || cur === 'setup') {
+          if (!noClip && DL.getLang() === 'th' && !gtCode() && window.DLClip && DLClip.has('today')) {
+            reading = true; render();
+            var endClip = function () { reading = false; render(); };
+            if (DLClip.play('today', endClip, function () { endClip(); noClip = true; speakWelcome(); noClip = false; })) { return; }
+            endClip();
+          }
+          var gp = gtParts(['qName', 'qTime', 'qBefore', 'qDuring', 'qAfter', 'ready']); if (gp) { speakParts(gp.parts, null, gp.code); return; } var ev0 = endVoice(); if (ev0) { speakParts([ev0.p[1], ev0.p[2], ev0.p[3], readyVoice(ev0)], null, ev0.code); } else { speakParts([t('qName'), t('qTime'), t('qBefore'), t('qDuring'), t('qAfter'), t('qReady')]); } return; }
         if (cur !== 'welcome') { show('welcome'); }
         $('#wMore').hidden = false;
         var parts = Array.prototype.map.call(document.querySelectorAll('#v-welcome h2, #v-welcome h3, #v-welcome p'), function (n) { return n.textContent; }).filter(function (x) { return x.trim(); });
