@@ -5,6 +5,7 @@
    alternates between its files, one per press. */
 (function () {
   var CLIPS = {
+    hero: ['audio/t2253-mali.mp3'],
     did: ['audio/t2300-mali.mp3'],
     happens: ['audio/t2313-bua.mp3'],
     rule: ['audio/t2319-bua.mp3'],
