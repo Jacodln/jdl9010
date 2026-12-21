@@ -416,6 +416,12 @@
           var gp = gtParts(['qName', 'qTime', 'qBefore', 'qDuring', 'qAfter', 'ready']); if (gp) { speakParts(gp.parts, null, gp.code); return; } var ev0 = endVoice(); if (ev0) { speakParts([ev0.p[1], ev0.p[2], ev0.p[3], readyVoice(ev0)], null, ev0.code); } else { speakParts([t('qName'), t('qTime'), t('qBefore'), t('qDuring'), t('qAfter'), t('qReady')]); } return; }
         if (cur !== 'welcome') { show('welcome'); }
         $('#wMore').hidden = false;
+        if (!noClip && DL.getLang() === 'th' && !gtCode() && window.DLClip && DLClip.has('welcome')) {
+          reading = true; render();
+          var endW = function () { reading = false; render(); var bw0 = $('#bWelcome'); if (bw0.scrollIntoView) { bw0.scrollIntoView({ behavior: 'smooth', block: 'center' }); } };
+          if (DLClip.play('welcome', endW, function () { reading = false; render(); noClip = true; speakWelcome(); noClip = false; })) { return; }
+          reading = false; render();
+        }
         var parts = Array.prototype.map.call(document.querySelectorAll('#v-welcome h2, #v-welcome h3, #v-welcome p'), function (n) { return n.textContent; }).filter(function (x) { return x.trim(); });
         speakParts(parts, function () { var bw = $('#bWelcome'); if (bw.scrollIntoView) { bw.scrollIntoView({ behavior: 'smooth', block: 'center' }); } });
       }
