@@ -177,7 +177,7 @@
       function lbl(on) { return on ? (lang === 'en' ? '\u25A0 Stop' : '\u25A0 หยุดฟัง') : (lang === 'en' ? '\uD83D\uDD0A Listen' : '\uD83D\uDD0A ฟัง'); }
       function stopSay() { runId++; if (window.DLClip) { DLClip.stop(); } if (synth) { synth.cancel(); } if (curBtn) { curBtn.classList.remove('on'); curBtn = null; } refreshBtns(); }
       function refreshBtns() { Array.prototype.forEach.call(document.querySelectorAll('.listen'), function (b) { b.textContent = lbl(b === curBtn); }); }
-      function clipKeyFor(d) { var s = d.querySelector('summary .th'); var x = s ? s.textContent.trim() : ''; return ({ 'หลักที่ห้ามเปลี่ยน': 'rule', 'Clearing': 'clearing', 'Sharing': 'sharing', 'Recreate': 'recreate' })[x] || ''; }
+      function clipKeyFor(d) { var s = d.querySelector('summary .th'); var x = s ? s.textContent.trim() : ''; return ({ 'หลักที่ห้ามเปลี่ยน': 'rule', 'Clearing': 'clearing', 'Sharing': 'sharing', 'Recreate': 'recreate', 'Leading': 'leading', 'หลักของเกม': 'gameRules', 'ลำดับการคุยในแต่ละครั้ง': 'sessionOrder' })[x] || ''; }
       function sayDetails(d, btn) {
         if (!synth) { btn.textContent = lang === 'en' ? 'No read-aloud on this device' : 'เครื่องนี้ยังไม่รองรับเสียงอ่าน'; return; }
         if (curBtn === btn) { stopSay(); return; }
