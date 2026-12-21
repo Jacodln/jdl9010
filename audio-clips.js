@@ -1,16 +1,29 @@
 /* Recorded Thai voices (ElevenLabs: Bua, Mali) used in place of the device voice.
    Only used when the page is in Thai. If a file cannot be played, the page
-   falls back to the device voice by calling onFail. */
+   falls back to the device voice by calling onFail.
+   A key listed in SEQ plays all its files one after another; any other key
+   alternates between its files, one per press. */
 (function () {
   var CLIPS = {
     did: ['audio/t2300-mali.mp3'],
     happens: ['audio/t2313-bua.mp3'],
     rule: ['audio/t2319-bua.mp3'],
-    clearing: ['audio/t2326-bua.mp3'],
     sharing: ['audio/t2334-bua.mp3'],
     recreate: ['audio/t2341-bua.mp3'],
-    today: ['audio/t2240-bua.mp3', 'audio/t2247-mali.mp3']
+    today: ['audio/t2240-bua.mp3', 'audio/t2247-mali.mp3'],
+    introHero: ['audio/t1909-bua.mp3'],
+    introduction: ['audio/t1935-bua.mp3'],
+    format: ['audio/t1948-bua.mp3'],
+    training: ['audio/t1952-bua.mp3'],
+    question: ['audio/t1959-bua.mp3'],
+    tool: ['audio/t2003-bua.mp3'],
+    welcome: ['audio/t2029-bua.mp3'],
+    clearing: ['audio/t2041-bua.mp3', 'audio/t2050-bua.mp3', 'audio/t2053-bua.mp3'],
+    leading: ['audio/t2058-bua.mp3'],
+    gameRules: ['audio/t2103-bua.mp3'],
+    sessionOrder: ['audio/t2105-bua.mp3']
   };
+  var SEQ = { clearing: true };
   var el = null, token = 0;
 
   function pick(key) {
@@ -27,24 +40,33 @@
   }
 
   function play(key, onEnd, onFail) {
-    var src = pick(key);
-    if (!src) { return false; }
+    var list = CLIPS[key];
+    if (!list || !list.length) { return false; }
+    var seq = !!SEQ[key];
+    var first = seq ? list[0] : pick(key);
     stop();
     var my = token;
-    var a = new Audio(src);
     var done = false;
-    el = a;
+    var i = 0;
     function finish(cb) {
       if (done || my !== token) { return; }
       done = true; el = null;
       if (cb) { cb(); }
     }
-    a.addEventListener('ended', function () { finish(onEnd); });
-    a.addEventListener('error', function () { finish(onFail); });
-    try {
-      var p = a.play();
-      if (p && p.catch) { p.catch(function () { finish(onFail); }); }
-    } catch (e) { finish(onFail); }
+    function start(s) {
+      var a = new Audio(s);
+      el = a;
+      a.addEventListener('ended', function () {
+        if (my !== token) { return; }
+        if (seq && i + 1 < list.length) { i++; start(list[i]); } else { finish(onEnd); }
+      });
+      a.addEventListener('error', function () { finish(onFail); });
+      try {
+        var p = a.play();
+        if (p && p.catch) { p.catch(function () { finish(onFail); }); }
+      } catch (e) { finish(onFail); }
+    }
+    start(first);
     return true;
   }
 
