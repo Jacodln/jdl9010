@@ -99,6 +99,7 @@ h2{margin:0;font-size:30px;color:#8EE0CC}
 <p>ทุกวันนี้ความรู้ท่วมโลก ความเชื่อที่ฝังแน่นในใจ ทั้งที่รู้ตัวและไม่รู้ตัว กลายเป็นกรงขังที่ทำให้ติดอยู่กับที่</p>
 <p>แก้วใบหนึ่งมีหู คนเห็นด้านที่มีหูบอกว่าแก้วมีหู คนเห็นอีกด้านบอกว่าไม่มี ต่างคนต่างเห็นว่าจริง แต่เห็นกันแค่ครึ่งวง 180 องศา จากโลกที่มีทั้ง 360 องศา</p>
 <p>Deep Listening เป็นการฝึก 90 วัน นั่งหลับตาวันละ 10 นาที ทำให้ผู้ฝึกเห็นว่าความเชื่อเป็นสิ่งที่หยิบมาใช้ชั่วขณะ ไม่ใช่สิ่งที่ต้องยึดไว้เอาเป็นเอาตาย</p>
+<button type="button" class="spk" aria-label="ฟังเสียง" style="align-self:flex-start;margin:0"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
 <a class="cta" href="trial.html">เริ่มทดลอง 7 วัน ฟรี</a>
 </div>
 <div class="timer">
@@ -172,13 +173,13 @@ function googleTranslateElementInit(){try{new google.translate.TranslateElement(
   function pick(l){var v=speechSynthesis.getVoices(),k=l.split('-')[0].toLowerCase();for(var i=0;i<v.length;i++){if(v[i].lang&&v[i].lang.toLowerCase().indexOf(k)===0)return v[i];}return null;}
   function text(sec){var out=[];sec.querySelectorAll('b,span,.fold>summary,.fold>p').forEach(function(e){var t=(e.textContent||'').replace(/\s+/g,' ').trim();if(t)out.push(t);});return out.join('. ');}
   function stop(){if(window.DLClip){DLClip.stop();}speechSynthesis.cancel();if(cur){cur.classList.remove('on');cur=null;}}
-  function clipKey(sec){var s=sec.querySelector('summary');var x=s?(s.textContent||''):'';if(x.indexOf('เกิดกับผู้ฝึก')>-1){return 'happens';}if(x.indexOf('ผู้ฝึกทำ')>-1){return 'did';}return '';}
+  function clipKey(sec){if(sec.classList.contains('copy')){return 'hero';}var s=sec.querySelector('summary');var x=s?(s.textContent||''):'';if(x.indexOf('เกิดกับผู้ฝึก')>-1){return 'happens';}if(x.indexOf('ผู้ฝึกทำ')>-1){return 'did';}return '';}
   function dev(b,t){var l=lang(),u=new SpeechSynthesisUtterance(t);u.lang=l;var v=pick(l);if(v)u.voice=v;u.onend=u.onerror=function(){if(cur===b){b.classList.remove('on');cur=null;}};cur=b;b.classList.add('on');speechSynthesis.speak(u);}
   document.querySelectorAll('.spk').forEach(function(b){
     b.addEventListener('click',function(ev){
       ev.preventDefault();ev.stopPropagation();
       var was=(cur===b);stop();if(was)return;
-      var sec=b.closest('.sf');var t=text(sec);if(!t)return;
+      var sec=b.closest('.sf')||b.closest('.copy');var t=sec.classList.contains('copy')?Array.prototype.map.call(sec.querySelectorAll('h1,p'),function(e){return (e.textContent||'').replace(/\s+/g,' ').trim();}).join('. '):text(sec);if(!t)return;
       var ck=clipKey(sec);if(ck&&lang()==='th-TH'&&window.DLClip&&DLClip.has(ck)){cur=b;b.classList.add('on');var fin=function(){if(cur===b){b.classList.remove('on');cur=null;}};if(DLClip.play(ck,fin,function(){fin();dev(b,t);})){return;}fin();}
       var l=lang(),u=new SpeechSynthesisUtterance(t);u.lang=l;var v=pick(l);if(v)u.voice=v;
       u.onend=u.onerror=function(){if(cur===b){b.classList.remove('on');cur=null;}};
