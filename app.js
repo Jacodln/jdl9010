@@ -44,7 +44,7 @@
       textSmaller: 'Smaller text',
       textBigger: 'Larger text',
       noVoice: 'This device has no voice for this language yet',
-      intro: 'Deep Listening Training is deep listening: hearing what is not said. This program stands with you and supports you in getting the results you want. It is more than deep listening. We invite you to use this program as a tool to test your own performance.'
+      intro: 'Deep Listening Training is a program for training deep listening, training yourself to hear what is not said. This program promotes and supports you in listening deeply, with the results you want. It is more than Deep Listening. We invite you to use this program as a tool to test your deep listening skills and increase your performance.'
     }
   };
 
