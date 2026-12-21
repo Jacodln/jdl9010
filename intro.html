@@ -93,6 +93,7 @@
     </div>
   </main>
 
+  <script src="audio-clips.js"></script>
   <script src="app.js"></script>
   <script>
     DL.addStrings('th', {"s1":"Introduction","i1":"โครงสร้างโปรแกรม 90 วัน","i2":"ทำกิจกรรมเกม 90 วัน นั่งหลับตา 10 นาที 90 วัน","i3":"พบโค้ช 24 ครั้ง 60 นาทีต่อครั้ง","i4":"เชื้อเชิญทำตามโปรแกรมที่ออกแบบ","i5":"เชื่อว่าทุกคนต้องการบางสิ่งบางอย่าง หรือมีความปรารถนาอะไรบางอย่างในตอนนี้ สิ่งที่ทุกคนควรทำคือตั้งคำถามแล้วหาคำตอบและลงมือทำ","i6":"ข้อตกลงร่วมกันโค้ชกับผู้ฝึก งานของโค้ชคือทำให้ผู้ฝึกได้รับผลลัพธ์ตามสิ่งที่คุณพูดไว้","s2":"รูปแบบการฝึก","f1":"พบ Coach 24 ครั้ง","f2":"ทำกิจกรรมต่อเนื่อง 90 วัน","f3":"ลงสนาม → ทำกิจกรรม (เล่นเกม) นั่งหลับตา 10 นาที","f4":"พบโค้ช: รับการแยกแยะ, เครื่องมือ","f5":"เกม: พบโค้ช, แชร์, พื้นที่","f6":"Power 3: แยกแยะ และ เล่นเกม; ใช้พื้นที่ (พบโค้ช); เข้า Call ตลอด 24 ครั้ง","s3":"การฝึก","p1":"คุณจะถูกถามไปมา","p2":"คุณถูกเรียกให้พูด ให้ตอบ ให้คิด ให้รู้สึก ให้ใช้สติ ให้ใช้ปัญญา","p3":"และสำคัญมาก เชื้อเชิญให้คุณเผชิญหน้ากับคำถามและคำตอบ","p4":"ในคำถามและคำตอบ คุณเป็นอิสระที่จะตอบและถาม แบบตรงไปตรงมาต่อความรู้สึก ไม่มีคำว่าผิดหรือถูก","s4":"Question คำถาม","q1":"ถ้าคุณถูกฝึกแบบนี้ตลอด จะเกิดอะไรขึ้นกับคุณ","q2":"นี่เป็นคำถามที่ผู้ฝึกต้องตอบเอง","s5":"Tool เครื่องมือ","t1":"Tool แปลว่าเครื่องมือหรืออุปกรณ์ เป็นคำศัพท์ที่คุณจะได้ใช้ประจำในการฝึกตลอดโปรแกรม เป็นเครื่องใช้ในการสื่อสาร","t2":"ความหมายใน Deep Listening คือสิ่งสนับสนุนให้คุณใช้ประโยชน์จากการใช้ตัวคุณเอง ด้วยตัวคุณเอง ไม่ใช่การให้จำ ให้เชื่อ ให้ยึด เราจึงใช้คำว่าเครื่องมือ จะใช้ก็ควรใช้ จะไม่ใช้ก็ไม่ต้องใช้"});
@@ -119,8 +120,14 @@
         var b = document.createElement('button'); b.type = 'button'; b.className = 'say'; b.textContent = 'กดฟังเสียง';
         card.appendChild(b);
         b.addEventListener('click', function () {
-          var was = cur; synth.cancel(); if (was) { reset(was); }
+          var was = cur; synth.cancel(); if (window.DLClip) { DLClip.stop(); } if (was) { reset(was); }
           if (was === b) { return; }
+          var h = card.querySelector('h3'), hk = h ? h.getAttribute('data-i18n') : '', ck = ({ s1: 'introduction', s2: 'format', s3: 'training', s4: 'question', s5: 'tool' })[hk] || (h ? '' : 'introHero');
+          if (ck && !card.__noClip && !gtCode() && !(window.DL && DL.getLang() === 'en') && window.DLClip && DLClip.has(ck)) {
+            cur = b; b.textContent = 'หยุดฟัง';
+            DLClip.play(ck, function () { reset(b); }, function () { reset(b); card.__noClip = true; b.click(); card.__noClip = false; });
+            return;
+          }
           var text = Array.prototype.map.call(card.children, function (c) { return c === b ? '' : c.innerText; }).join('\n');
           var gc = gtCode(), code = gc || ((window.DL && DL.getLang() === 'en') ? 'en-US' : 'th-TH');
           var voice = pick(code);
