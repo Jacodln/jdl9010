@@ -505,6 +505,11 @@
           var gp2 = gtParts(['timeUp', 'qBefore', 'qDuring', 'qAfter']);
           if (gp2) { speakParts([gp2.parts[0]], function () { setTimeout(function () { if (cur === 'reflect') { speakParts(gp2.parts.slice(1), null, gp2.code); } }, 1000); }, gp2.code); return; }
           var ev = endVoice();
+          if (!ev && DL.getLang() === 'th' && window.DLClip && DLClip.has('timeUp') && DLClip.has('reflectQs')) {
+            var devEnd = function () { speakParts([t('timeUp')], function () { setTimeout(function () { if (cur === 'reflect') { speakParts([t('qBefore'), t('qDuring'), t('qAfter')]); } }, 1000); }); };
+            var devQs = function () { if (cur === 'reflect') { speakParts([t('qBefore'), t('qDuring'), t('qAfter')]); } };
+            if (DLClip.play('timeUp', function () { setTimeout(function () { if (cur === 'reflect') { if (!DLClip.play('reflectQs', null, devQs)) { devQs(); } } }, 1000); }, devEnd)) { return; }
+          }
           speakParts(ev ? [ev.p[0]] : [t('timeUp')], function () {
             setTimeout(function () { if (cur === 'reflect') { speakParts(ev ? ev.p.slice(1) : [t('qBefore'), t('qDuring'), t('qAfter')], null, ev ? ev.code : undefined); } }, 1000);
           }, ev ? ev.code : undefined);
