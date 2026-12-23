@@ -211,6 +211,7 @@
         <p class="muted" id="tdStat" style="margin-top:12px"></p>
         <p id="tdSaved" class="center" style="color:#E8C66A;font-weight:600" data-i18n="savedMsg" hidden>บันทึกแล้ว</p>
         <button id="bStart" class="btn" type="button"></button>
+        <p id="tdNext" class="muted" hidden><span id="tdNextT"></span> <a href="mailto:ttnyy1001@gmail.com">ttnyy1001@gmail.com</a> <span id="tdNextOr"></span> <a href="tel:0634941819">063 494 1819</a></p>
         <button id="bTodayRedo" class="btn secondary" type="button" data-i18n="redoOpen"></button>
         <button id="bMore" class="btn secondary" type="button" data-i18n="moreOpt" aria-expanded="false" aria-controls="moreBox">ตัวเลือกเพิ่มเติม</button>
         <div id="moreBox" hidden>
@@ -319,7 +320,7 @@
       dayOf: 'วันที่ {n} จาก 7', timeLine: 'เริ่ม {s} จบ {e}', startedAt: 'เริ่มเมื่อ {s}',
       stats: 'ฝึกแล้ว {a} วัน · ตรงเวลา {b} วัน',
       onTimeYes: 'ตรงเวลา', onTimeNo: 'ไม่ตรงเวลาที่ตั้งไว้',
-      doneToday: 'วันนี้บันทึกแล้ว', finished: 'ครบ 7 วันแล้ว',
+      doneToday: 'วันนี้บันทึกแล้ว', finished: 'ครบ 7 วันแล้ว', nextStep: 'ถ้าอยากไปต่อในโปรแกรม 90 วัน สอบถามรายละเอียดและค่าเรียนได้ที่อีเมล', nextOr: 'หรือโทร',
       rDone: 'ฝึกเสร็จแล้ว', rTitle: 'บันทึกของวันนี้',
       qBefore: 'ก่อนทำ คุณรู้สึกอย่างไร', qDuring: 'ขณะทำ คุณรู้สึกอย่างไร', qAfter: 'ทำเสร็จแล้ว คุณรู้สึกอย่างไร', qReady: 'เมื่อพร้อม กดเริ่มจับเวลา',
       lBefore: 'ก่อนทำ', lDuring: 'ขณะทำ', lAfter: 'ทำเสร็จแล้ว', historyEmpty: 'ยังไม่มีบันทึก',
@@ -342,7 +343,7 @@
       dayOf: 'Day {n} of 7', timeLine: 'Start {s} End {e}', startedAt: 'Started at {s}',
       stats: 'Days practiced: {a} · on time: {b}',
       onTimeYes: 'on time', onTimeNo: 'not at the time you set',
-      doneToday: 'Saved for today', finished: '7 days complete',
+      doneToday: 'Saved for today', finished: '7 days complete', nextStep: 'If you would like to continue with the 90-day program, ask about the details and the fee by email at', nextOr: 'or by phone at',
       rDone: 'Practice finished', rTitle: 'Notes for today',
       qBefore: 'Before, how do you feel?', qDuring: 'During, how do you feel?', qAfter: 'After, how do you feel?', qReady: 'When you are ready, press start timer',
       lBefore: 'Before', lDuring: 'During', lAfter: 'After', historyEmpty: 'No notes yet',
@@ -571,6 +572,7 @@
           $('#tdStat').textContent = stats();
           $('#bStart').disabled = full || doneToday();
           $('#bStart').textContent = full ? t('finished') : (doneToday() ? t('doneToday') : t('btnStartTimer'));
+          $('#tdNext').hidden = !full; $('#tdNextT').textContent = t('nextStep'); $('#tdNextOr').textContent = t('nextOr');
         }
         if (cur === 'history') {
           $('#hsStat').textContent = stats();
