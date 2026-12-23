@@ -68,6 +68,12 @@ h2{margin:0;font-size:30px;color:#8EE0CC}
 .sf>summary h2{flex:1}
 .spk{flex:none;width:44px;height:44px;margin:0 8px;padding:0;border-radius:50%;border:2px solid #F5D98B;background:transparent;color:#F5D98B;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
 .spk.on{background:#F5D98B;color:#0B2A22}
+.pair{flex:0 1 460px;width:100%;max-width:460px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:end}
+.who{display:flex;flex-direction:column;align-items:center;gap:10px}
+.who img{width:100%;max-width:200px;height:auto;aspect-ratio:1/2;object-fit:cover;object-position:top;border-radius:24px;background:#faf6ef}
+.who span{font-size:14px;color:#a9c5bd}
+.bub{margin:0;padding:12px 14px;border-radius:16px;background:#143229;border:1px solid #2c5a4b;font-size:15px;line-height:1.55;color:#EAF5F1}
+.bub.g{background:#F5D98B;border-color:#F5D98B;color:#0B2A22;font-weight:600}
 </style>
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/png" href="/icons/icon-192.png">
@@ -102,11 +108,9 @@ h2{margin:0;font-size:30px;color:#8EE0CC}
 <button type="button" class="spk" aria-label="ฟังเสียง" style="align-self:flex-start;margin:0"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
 <a class="cta" href="trial.html">เริ่มทดลอง 7 วัน ฟรี</a>
 </div>
-<div class="timer">
-<div class="l">วันนี้</div>
-<div class="n">10:00</div>
-<a class="p" href="trial.html">เริ่มจับเวลา</a>
-<a class="s" href="trial.html">กดฟังเสียง</a>
+<div class="pair">
+<div class="who"><p class="bub">ทำไมคุยกับใครก็ไม่รู้เรื่อง… มีใครบอกผมหน่อยได้ไหม</p><img src="images/restless-full.webp" alt="ตัวการ์ตูนคนว้าวุ่น กุมหัว ถือมือถือ" width="300" height="600"><span>คนว้าวุ่น</span></div>
+<div class="who"><p class="bub g">ไม่ต้องรอให้ใครมาบอก ลองนั่งหลับตาวันละสิบนาที แล้วคุณจะเห็นเอง</p><img src="images/friend-full.webp" alt="ตัวการ์ตูนเพื่อน ยิ้มสบายๆ" width="300" height="600"><span>เพื่อน</span></div>
 </div>
 </div>
 </div>
