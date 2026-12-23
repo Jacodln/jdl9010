@@ -114,6 +114,12 @@
     .clock { color: #F5D98B; }
     .askRow { display: flex; align-items: center; gap: 16px; margin: 0 0 16px; }
     .askRow img { flex: none; width: 108px; height: 108px; border-radius: 50%; border: 3px solid #F5D98B; object-fit: cover; background: #e9ece9; }
+    .take { margin: 18px 0 6px; padding: 16px; border: 1px solid rgba(245,217,139,.35); border-radius: 18px; background: rgba(255,255,255,.04); }
+    .takeTag { display: inline-block; background: #F5D98B; color: #0B2A22; font-weight: 700; font-size: 13px; border-radius: 999px; padding: 3px 12px; }
+    .take h3 { margin: 10px 0 10px; font-size: 20px; line-height: 1.35; }
+    .takeP { margin: 0; padding: 12px; border: 1px dashed rgba(245,217,139,.5); border-radius: 12px; background: rgba(0,0,0,.22); font-size: 15px; line-height: 1.6; }
+    .takeAi { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
+    .takeAi a { display: block; text-align: center; padding: 11px 4px; border: 1px solid rgba(255,255,255,.35); border-radius: 12px; color: inherit; text-decoration: none; font-weight: 600; }
     .askRow h2 { margin: 0; font-size: clamp(22px, 6vw, 28px); line-height: 1.25; }
     #bTest.wbtn { border: 0; background: #F5D98B; color: #0B2A22; display: inline-flex; align-items: center; gap: 8px; }
     #bTest.wbtn::before { content: ''; width: 20px; height: 20px; flex: none; background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B2A22' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 8a5 5 0 0 1 0 8'/%3E%3Cpath d='M17.7 5a9 9 0 0 1 0 14'/%3E%3Cpath d='M6 15H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h2l3.5-4.5A.8.8 0 0 1 11 5v14a.8.8 0 0 1-1.5.5L6 15'/%3E%3C/svg%3E"); }
@@ -216,6 +222,14 @@
         <p id="tdSaved" class="center" style="color:#E8C66A;font-weight:600" data-i18n="savedMsg" hidden>บันทึกแล้ว</p>
         <button id="bStart" class="btn" type="button"></button>
         <p id="tdNext" class="muted" hidden><span id="tdNextT"></span> <a href="mailto:ttnyy1001@gmail.com">ttnyy1001@gmail.com</a> <span id="tdNextOr"></span> <a href="tel:0634941819">063 494 1819</a></p>
+        <div id="tdTake" class="take" hidden>
+          <span class="takeTag" data-i18n="takeTag">ฝึกต่อที่บ้าน</span>
+          <h3 data-i18n="takeTitle">พกวิธีฟังของเราไปใช้กับ AI ที่คุณชอบ</h3>
+          <p class="takeP" id="takeP"></p>
+          <button id="bCopy" class="btn" type="button" data-i18n="takeCopy">คัดลอกคำสั่งนี้</button>
+          <p class="muted" data-i18n="takeOpen">แล้วเลือกเปิด</p>
+          <div class="takeAi"><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a><a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a></div>
+        </div>
         <button id="bTodayRedo" class="btn secondary" type="button" data-i18n="redoOpen"></button>
         <button id="bMore" class="btn secondary" type="button" data-i18n="moreOpt" aria-expanded="false" aria-controls="moreBox">ตัวเลือกเพิ่มเติม</button>
         <div id="moreBox" hidden>
@@ -324,7 +338,7 @@
       dayOf: 'วันที่ {n} จาก 7', timeLine: 'เริ่ม {s} จบ {e}', startedAt: 'เริ่มเมื่อ {s}',
       stats: 'ฝึกแล้ว {a} วัน · ตรงเวลา {b} วัน',
       onTimeYes: 'ตรงเวลา', onTimeNo: 'ไม่ตรงเวลาที่ตั้งไว้',
-      doneToday: 'วันนี้บันทึกแล้ว', finished: 'ครบ 7 วันแล้ว', askSat: 'วันนี้นั่ง แล้วหรือยัง?', askDone: 'วันนี้นั่งแล้ว', nextStep: 'ถ้าอยากไปต่อในโปรแกรม 90 วัน สอบถามรายละเอียดและค่าเรียนได้ที่อีเมล', nextOr: 'หรือโทร',
+      doneToday: 'วันนี้บันทึกแล้ว', finished: 'ครบ 7 วันแล้ว', askSat: 'วันนี้นั่ง แล้วหรือยัง?', askDone: 'วันนี้นั่งแล้ว เก่งมาก', takeTag: 'ฝึกต่อที่บ้าน', takeTitle: 'พกวิธีฟังของเราไปใช้กับ AI ที่คุณชอบ', takeCopy: 'คัดลอกคำสั่งนี้', takeCopied: 'คัดลอกแล้ว', takeOpen: 'แล้วเลือกเปิด', takePrompt: 'ช่วยฟังฉันแบบ Deep Listening หน่อย ฟังให้ได้ยินในสิ่งที่ฉันไม่ได้พูด อย่าเพิ่งแนะนำ อย่าตัดสิน ถามทีละข้อสั้นๆ แล้วรอฉันตอบ ทวนสิ่งที่ได้ยินด้วยคำของคุณเอง เริ่มด้วยการถามว่า ตอนนี้ฉันอยากเล่าเรื่องอะไร', nextStep: 'ถ้าอยากไปต่อในโปรแกรม 90 วัน สอบถามรายละเอียดและค่าเรียนได้ที่อีเมล', nextOr: 'หรือโทร',
       rDone: 'ฝึกเสร็จแล้ว', rTitle: 'บันทึกของวันนี้',
       qBefore: 'ก่อนทำ คุณรู้สึกอย่างไร', qDuring: 'ขณะทำ คุณรู้สึกอย่างไร', qAfter: 'ทำเสร็จแล้ว คุณรู้สึกอย่างไร', qReady: 'เมื่อพร้อม กดเริ่มจับเวลา',
       lBefore: 'ก่อนทำ', lDuring: 'ขณะทำ', lAfter: 'ทำเสร็จแล้ว', historyEmpty: 'ยังไม่มีบันทึก',
@@ -347,7 +361,7 @@
       dayOf: 'Day {n} of 7', timeLine: 'Start {s} End {e}', startedAt: 'Started at {s}',
       stats: 'Days practiced: {a} · on time: {b}',
       onTimeYes: 'on time', onTimeNo: 'not at the time you set',
-      doneToday: 'Saved for today', finished: '7 days complete', askSat: 'Have you sat today?', askDone: 'You sat today', nextStep: 'If you would like to continue with the 90-day program, ask about the details and the fee by email at', nextOr: 'or by phone at',
+      doneToday: 'Saved for today', finished: '7 days complete', askSat: 'Have you sat today?', askDone: 'You sat today. Well done', takeTag: 'Keep practicing at home', takeTitle: 'Take our way of listening to the AI you like', takeCopy: 'Copy this prompt', takeCopied: 'Copied', takeOpen: 'Then open one', takePrompt: 'Please listen to me the Deep Listening way. Listen for what I am not saying. Do not give advice yet, and do not judge. Ask one short question at a time and wait for my answer. Say back what you heard in your own words. Start by asking what I want to talk about right now.', nextStep: 'If you would like to continue with the 90-day program, ask about the details and the fee by email at', nextOr: 'or by phone at',
       rDone: 'Practice finished', rTitle: 'Notes for today',
       qBefore: 'Before, how do you feel?', qDuring: 'During, how do you feel?', qAfter: 'After, how do you feel?', qReady: 'When you are ready, press start timer',
       lBefore: 'Before', lDuring: 'During', lAfter: 'After', historyEmpty: 'No notes yet',
@@ -583,6 +597,7 @@
           $('#tdStat').textContent = stats();
           $('#bStart').disabled = full || doneToday();
           $('#bStart').textContent = full ? t('finished') : (doneToday() ? t('doneToday') : t('btnStartTimer'));
+          $('#tdTake').hidden = !doneToday(); $('#takeP').textContent = t('takePrompt');
           $('#tdNext').hidden = !full; $('#tdNextT').textContent = t('nextStep'); $('#tdNextOr').textContent = t('nextOr');
         }
         if (cur === 'history') {
@@ -789,6 +804,14 @@
         unlockAudio(); lockScreen(); show('timer'); tick(); clearInterval(T); T = setInterval(tick, 250);
       });
       $('#bStop').addEventListener('click', function () { clearInterval(T); unlockScreen(); setRun(null); show('today'); });
+      function copyTake() {
+        var txt = t('takePrompt'), b = $('#bCopy');
+        function ok() { b.textContent = t('takeCopied'); setTimeout(function () { b.textContent = t('takeCopy'); }, 2000); }
+        if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(ok, function () {}); return; }
+        var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); ok(); } catch (e) {} document.body.removeChild(ta);
+      }
+      $('#bCopy').addEventListener('click', copyTake);
+      Array.prototype.forEach.call(document.querySelectorAll('.takeAi a'), function (a) { a.addEventListener('click', copyTake); });
       $('#bSave').addEventListener('click', function () {
         var rr = getRun() || {}, today = ymd(new Date());
         var entry = { date: today, day: rr.day || dayNo(), s: startStr || rr.s || '', e: hm(new Date()), onTime: onTime, b: $('#rb').value.trim(), d: $('#rd').value.trim(), f: $('#rf').value.trim() };
