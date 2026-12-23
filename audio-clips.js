@@ -22,9 +22,27 @@
     clearing: ['audio/t2041-bua.mp3', 'audio/t2050-bua.mp3', 'audio/t2053-bua.mp3'],
     leading: ['audio/t2058-bua.mp3'],
     gameRules: ['audio/t2103-bua.mp3'],
-    sessionOrder: ['audio/t2105-bua.mp3']
+    sessionOrder: ['audio/m-sessionOrder-bua.mp3'],
+    upset: ['audio/m-upset-bua.mp3'],
+    hereNow: ['audio/m-herenow-bua.mp3'],
+    element8: ['audio/m-element8-bua.mp3'],
+    integrity: ['audio/m-integrity1-bua.mp3', 'audio/m-integrity2-bua.mp3'],
+    angry: ['audio/m-angry-bua.mp3'],
+    aiRules: ['audio/m-aiRules-bua.mp3'],
+    aiAngry: ['audio/m-aiAngry-bua.mp3'],
+    aiClearing: ['audio/m-aiClearing-bua.mp3'],
+    aiSharing: ['audio/m-aiSharing-bua.mp3'],
+    aiRecreate: ['audio/m-aiRecreate-bua.mp3'],
+    aiLeading: ['audio/m-aiLeading-bua.mp3'],
+    aiExLeading: ['audio/m-aiExLeading-bua.mp3'],
+    aiUpset: ['audio/m-aiUpset-bua.mp3'],
+    aiExAngry: ['audio/m-aiExAngry-bua.mp3'],
+    aiAskSit: ['audio/m-aiAskSit-bua.mp3'],
+    aiIntegrity: ['audio/m-aiIntegrity-bua.mp3'],
+    aiNoDo: ['audio/m-aiNoDo-bua.mp3'],
+    aiExSharing: ['audio/m-aiExSharing-bua.mp3']
   };
-  var SEQ = { clearing: true };
+  var SEQ = { clearing: true, integrity: true };
   var el = null, token = 0;
 
   function pick(key) {
