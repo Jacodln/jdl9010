@@ -67,12 +67,18 @@ h2{margin:0;font-size:30px;color:#8EE0CC}
 .sec.faq{padding-top:0;padding-bottom:32px}
 .sf>summary h2{flex:1}
 .spk{flex:none;width:44px;height:44px;margin:0 8px;padding:0;border-radius:50%;border:2px solid #F5D98B;background:transparent;color:#F5D98B;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.hf summary{font-size:18px}
+.hf summary .spk{margin-left:auto}
+.hf p{font-size:17px;margin:0 0 14px}
 .spk.on{background:#F5D98B;color:#0B2A22}
-.pair{flex:0 1 460px;width:100%;max-width:460px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:end}
+.side{flex:0 1 460px;width:100%;max-width:460px;display:flex;flex-direction:column;align-items:center;gap:24px}
+.side .cta{align-self:center}
+.pair{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:end}
 .who{display:flex;flex-direction:column;align-items:center;gap:10px}
 .who img{width:100%;max-width:200px;height:auto;aspect-ratio:1/2;object-fit:cover;object-position:top;border-radius:24px;background:#faf6ef}
-.who span{font-size:14px;color:#a9c5bd}
-.bub{margin:0;padding:12px 14px;border-radius:16px;background:#143229;border:1px solid #2c5a4b;font-size:15px;line-height:1.55;color:#EAF5F1}
+.who>span{font-size:14px;color:#a9c5bd}
+.nw{white-space:nowrap}
+.bub{margin:0;padding:12px 14px;border-radius:16px;background:#143229;border:1px solid #2c5a4b;font-size:17px;line-height:1.55;color:#EAF5F1}
 .bub.g{background:#F5D98B;border-color:#F5D98B;color:#0B2A22;font-weight:600}
 </style>
 <link rel="manifest" href="/manifest.webmanifest">
@@ -102,15 +108,18 @@ h2{margin:0;font-size:30px;color:#8EE0CC}
 <div class="row heroRow">
 <div class="copy">
 <h1>ความรู้ท่วมโลก <span style="color:#8EE0CC">ฟังให้ลึก</span> แล้วเห็นโลกใหม่</h1>
+<details class="fold hf"><summary>อ่านต่อ<button type="button" class="spk" aria-label="ฟังเสียง"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></summary>
 <p>ทุกวันนี้ความรู้ท่วมโลก ความเชื่อที่ฝังแน่นในใจ ทั้งที่รู้ตัวและไม่รู้ตัว กลายเป็นกรงขังที่ทำให้ติดอยู่กับที่</p>
 <p>แก้วใบหนึ่งมีหู คนเห็นด้านที่มีหูบอกว่าแก้วมีหู คนเห็นอีกด้านบอกว่าไม่มี ต่างคนต่างเห็นว่าจริง แต่เห็นกันแค่ครึ่งวง 180 องศา จากโลกที่มีทั้ง 360 องศา</p>
 <p>Deep Listening เป็นการฝึก 90 วัน นั่งหลับตาวันละ 10 นาที ทำให้ผู้ฝึกเห็นว่าความเชื่อเป็นสิ่งที่หยิบมาใช้ชั่วขณะ ไม่ใช่สิ่งที่ต้องยึดไว้เอาเป็นเอาตาย</p>
-<button type="button" class="spk" aria-label="ฟังเสียง" style="align-self:flex-start;margin:0"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-<a class="cta" href="trial.html">เริ่มทดลอง 7 วัน ฟรี</a>
+</details>
 </div>
+<div class="side">
 <div class="pair">
-<div class="who"><p class="bub">ทำไมคุยกับใครก็ไม่รู้เรื่อง… มีใครบอกผมหน่อยได้ไหม</p><img src="images/restless-full.webp" alt="ตัวการ์ตูนคนว้าวุ่น กุมหัว ถือมือถือ" width="300" height="600"><span>คนว้าวุ่น</span></div>
-<div class="who"><p class="bub g">ไม่ต้องรอให้ใครมาบอก ลองนั่งหลับตาวันละสิบนาที แล้วคุณจะเห็นเอง</p><img src="images/friend-full.webp" alt="ตัวการ์ตูนเพื่อน ยิ้มสบายๆ" width="300" height="600"><span>เพื่อน</span></div>
+<div class="who"><p class="bub">ทำไมคุยกับใครก็<span class="nw">ไม่รู้เรื่อง…</span> มีใครบอกผม<span class="nw">หน่อยได้ไหม</span></p><img src="images/restless-full.webp" alt="ตัวการ์ตูนคนว้าวุ่น กุมหัว ถือมือถือ" width="300" height="600"><span>คนว้าวุ่น</span></div>
+<div class="who"><p class="bub g">ไม่ต้องรอให้ใคร<span class="nw">มาบอก</span> ลองนั่งหลับตาวันละ<span class="nw">สิบนาที</span> แล้วคุณจะเห็นเอง</p><img src="images/friend-full.webp" alt="ตัวการ์ตูนเพื่อน ยิ้มสบายๆ" width="300" height="600"><span>เพื่อน</span></div>
+</div>
+<a class="cta" href="trial.html">เริ่มทดลอง 7 วัน ฟรี</a>
 </div>
 </div>
 </div>
